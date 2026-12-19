@@ -1,0 +1,48 @@
+\
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auto Weather – Server</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px;box-sizing:border-box;background:#0b1220;color:#eef5ff;font:16px system-ui}
+main{width:min(100%,460px);padding:24px;border:1px solid #344861;border-radius:22px;background:#142238}
+h1{margin:0}.count{text-align:center;font-size:44px;font-weight:800;margin:25px 0 5px}
+.muted{color:#a8bad0;text-align:center}.track{height:12px;background:#2b3d55;border-radius:20px;overflow:hidden;margin:18px 0 8px}
+#fill{height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#34d399)}
+.row{display:flex;justify-content:space-between;color:#a8bad0;font-size:13px}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+button{border:0;border-radius:12px;padding:13px;font-weight:700;background:#60a5fa;color:#071426}
+button.alt{background:#2b3d55;color:#fff}
+#msg{margin-top:18px;color:#a8bad0;font-size:13px;line-height:1.5}
+</style></head>
+<body><main>
+<h1>🌦️ Auto Weather</h1><p class="muted">Bộ đếm lưu trên máy chủ riêng</p>
+<div class="count" id="count">Đang tải…</div><div class="muted" id="status">Kết nối máy chủ</div>
+<div class="track"><div id="fill"></div></div>
+<div class="row"><span id="pct">0%</span><span>Mục tiêu 1000</span></div>
+<div class="buttons">
+<button id="record">+ Ghi nhận 1 lượt</button>
+<button class="alt" id="refresh">↻ Làm mới</button>
+<button class="alt" id="reset">Đặt lại demo</button>
+</div>
+<div id="msg">Nút ghi nhận chỉ minh họa cách cập nhật bộ đếm trên máy chủ. Nó không xác nhận hoặc tạo lượt thời tiết trên dịch vụ bên ngoài.</div>
+</main>
+<script>
+async function load(){
+  const r=await fetch('/api/status'); if(!r.ok) throw new Error('Không tải được dữ liệu');
+  const d=await r.json(), pct=Math.round(d.count/d.goal*100);
+  document.querySelector('#count').textContent=`${d.count} / ${d.goal}`;
+  document.querySelector('#fill').style.width=pct+'%';
+  document.querySelector('#pct').textContent=pct+'%';
+  document.querySelector('#status').textContent=d.count>=d.goal?'Đã đạt mục tiêu':'Máy chủ đang hoạt động';
+}
+async function post(url){
+  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+  if(!r.ok) throw new Error('Yêu cầu thất bại'); await load();
+}
+document.querySelector('#record').onclick=()=>post('/api/record-success').catch(e=>alert(e.message));
+document.querySelector('#refresh').onclick=()=>load().catch(e=>alert(e.message));
+document.querySelector('#reset').onclick=()=>{if(confirm('Đặt bộ đếm demo về 0?'))post('/api/reset').catch(e=>alert(e.message));};
+load().catch(e=>{document.querySelector('#status').textContent=e.message;});
+</script></body></html>
