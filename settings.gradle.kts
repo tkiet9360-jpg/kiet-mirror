@@ -1,4 +1,4 @@
-pluginManagement {
+pluginManagem
     repositori
         google()
         mavenCentral()
