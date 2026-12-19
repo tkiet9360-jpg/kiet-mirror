@@ -1,0 +1,33 @@
+name: Build KIET MIRROR APK
+
+"on":
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download AirPlay engine
+        run: git clone --recurse-submodules https://github.com/jqssun/android-airplay-server.git engine
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '21'
+
+      - name: Build APK
+        run: |
+          cd engine
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: KIET-MIRROR-APK
+          path: engine/app/build/outputs/apk/debug/*.apk
