@@ -1,5 +1,5 @@
 pluginManagem
-    repositori
+    reposit
         google()
         mavenCentral()
         gradlePluginPortal()
