@@ -1,1 +1,246 @@
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e1c">
+<title>KIỆT MIRROR</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080e1c;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  padding: 28px 20px;
+  text-align: center;
+  border-bottom: 1px solid #263750;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #48a0ff;
+}
+
+.sub {
+  color: #899bb5;
+  margin-top: 8px;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+main {
+  max-width: 520px;
+  margin: auto;
+  padding: 22px 18px;
+}
+
+.screen {
+  height: 260px;
+  border: 1px solid #30445f;
+  border-radius: 22px;
+  background: linear-gradient(145deg,#182944,#0d1729);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.screen-icon {
+  font-size: 65px;
+  margin-bottom: 15px;
+}
+
+.screen h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.screen p {
+  color: #91a6c2;
+  font-size: 13px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #14243a;
+  border: 1px solid #30445f;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #f4ad42;
+}
+
+.status small {
+  color: #9db0ca;
+}
+
+.card {
+  background: #14243a;
+  border: 1px solid #30445f;
+  padding: 20px;
+  border-radius: 18px;
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  margin-top: 0;
+  font-size: 19px;
+}
+
+.step {
+  display: flex;
+  gap: 13px;
+  margin: 18px 0;
+  line-height: 1.5;
+  color: #c1d0e5;
+}
+
+.number {
+  background: #287fe0;
+  min-width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+button {
+  width: 100%;
+  border: 0;
+  border-radius: 13px;
+  padding: 16px;
+  margin-top: 10px;
+  background: #368ff0;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+button.secondary {
+  background: #293d59;
+}
+
+.note {
+  color: #91a6c2;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 18px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #627792;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">KIỆT <span>MIRROR</span></div>
+  <div class="sub">WIRELESS SCREEN MIRRORING</div>
+</header>
+
+<main>
+
+  <div class="screen">
+    <div class="screen-icon">📺</div>
+    <h2>KIỆT MIRROR</h2>
+    <p>Màn hình chờ kết nối</p>
+  </div>
+
+  <div class="status">
+    <div class="dot"></div>
+    <div>
+      <strong>Chưa có thiết bị kết nối</strong><br>
+      <small>Đang chờ kết nối AirPlay</small>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📱 Kết nối từ iPhone</h3>
+
+    <div class="step">
+      <div class="number">1</div>
+      <div>Mở Trung tâm điều khiển trên iPhone.</div>
+    </div>
+
+    <div class="step">
+      <div class="number">2</div>
+      <div>Chọn Phản chiếu màn hình (Screen Mirroring).</div>
+    </div>
+
+    <div class="step">
+      <div class="number">3</div>
+      <div>Chọn TV hoặc thiết bị thu AirPlay tương thích.</div>
+    </div>
+
+    <button onclick="showInfo()">
+      Hướng dẫn kết nối
+    </button>
+  </div>
+
+  <div class="card">
+    <h3>⚙️ Trạng thái hệ thống</h3>
+    <p>Giao diện: <strong>Đã sẵn sàng</strong></p>
+    <p>AirPlay Receiver: <strong>Chưa có bộ thu</strong></p>
+    <p>Truyền hình ảnh: <strong>Chưa hoạt động</strong></p>
+    <button class="secondary" onclick="location.reload()">
+      ↻ Làm mới
+    </button>
+  </div>
+
+  <div class="note">
+    Lưu ý: Đây là giao diện điều khiển KIỆT MIRROR.
+    GitHub Pages không tự cung cấp chức năng thu AirPlay.
+    Cần triển khai bộ thu tương thích trên thiết bị TV
+    hoặc máy chủ trung gian để truyền hình ảnh thật.
+  </div>
+
+</main>
+
+<footer>
+  KIỆT MIRROR © 2026<br>
+  Wireless Display System
+</footer>
+
+<script>
+function showInfo() {
+  alert(
+    "Mở Trung tâm điều khiển trên iPhone, " +
+    "chọn Phản chiếu màn hình và chọn thiết bị " +
+    "thu AirPlay tương thích."
+  );
+}
+</script>
+
+</body>
+</html>
