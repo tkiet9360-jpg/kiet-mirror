@@ -33,13 +33,15 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses
+
       - name: Install Android SDK and NDK
         run: |
           sdkmanager --install \
             "platforms;android-37" \
             "ndk;27.0.12077973" \
             "cmake;3.22.1"
-          yes | sdkmanager --licenses
 
       - name: Build AirPlay APK
         working-directory: airplay-source
